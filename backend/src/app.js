@@ -12,7 +12,7 @@ const logger = require('./config/logger');
 const corsOptions = require('./config/cors');
 const routes = require('./routes');
 const { docsEnabled, createDocsRouter } = require('./config/swagger');
-const { AVATAR_DIR } = require('./services/upload.service');
+const uploadService = require('./services/upload.service');
 const { apiLimiter } = require('./middlewares/rateLimit.middleware');
 const notFound = require('./middlewares/notFound.middleware');
 const errorMiddleware = require('./middlewares/error.middleware');
@@ -51,7 +51,14 @@ app.use(
     res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
     next();
   },
-  express.static(AVATAR_DIR, { index: false, dotfiles: 'deny', maxAge: '7d' }),
+  async (req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    const avatar = await uploadService.readAvatar(req.path.slice(1));
+    if (!avatar) return next();
+    res.setHeader('Cache-Control', 'public, max-age=604800');
+    res.type(avatar.contentType);
+    return res.send(avatar.buffer);
+  },
 );
 
 // API answers hold tokens and money data: browsers and proxies must not keep them.
