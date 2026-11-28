@@ -41,9 +41,10 @@ const removeReceipt = asyncHandler(async (req, res) => {
 
 // Sends the file itself, only to its owner. private: shared caches must not keep it.
 const downloadReceipt = asyncHandler(async (req, res) => {
-  const filePath = await expenseService.getReceiptPath(req.user.id, req.params.id);
+  const { buffer, contentType } = await expenseService.getReceipt(req.user.id, req.params.id);
   res.setHeader('Cache-Control', 'private, no-store');
-  return res.sendFile(filePath);
+  res.type(contentType);
+  return res.send(buffer);
 });
 
 module.exports = {

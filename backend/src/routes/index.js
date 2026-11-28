@@ -33,6 +33,15 @@ router.get(
   }),
 );
 
+/**
+ * GET /api/v1/health/live
+ * 200 while the server process runs. It never touches the database, so an uptime monitor can
+ * call it every few minutes without waking a database that scales to zero.
+ */
+router.get('/health/live', (_req, res) =>
+  ApiResponse.success(res, { message: 'OK', data: { status: 'ok' } }),
+);
+
 router.use('/auth', require('./auth.routes'));
 router.use('/users', require('./user.routes'));
 router.use('/categories', require('./category.routes'));

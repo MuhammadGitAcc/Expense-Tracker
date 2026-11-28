@@ -162,13 +162,13 @@ async function removeReceipt(userId, id) {
   return getById(userId, id);
 }
 
-/** Absolute path of the receipt file of the user's own expense (for the download route). */
-async function getReceiptPath(userId, id) {
+/** The receipt file (buffer and content type) of the user's own expense, for the download route. */
+async function getReceipt(userId, id) {
   const file = await expenseRepository.getReceiptFile(id, userId);
   if (file === undefined) throw ApiError.notFound('Expense not found');
-  const fullPath = await uploadService.resolveReceiptFile(file);
-  if (!fullPath) throw ApiError.notFound('This expense has no receipt');
-  return fullPath;
+  const receipt = await uploadService.readReceipt(file);
+  if (!receipt) throw ApiError.notFound('This expense has no receipt');
+  return receipt;
 }
 
 /**
@@ -191,5 +191,5 @@ module.exports = {
   remove,
   attachReceipt,
   removeReceipt,
-  getReceiptPath,
+  getReceipt,
 };

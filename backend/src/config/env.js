@@ -20,6 +20,8 @@ const schema = z.object({
 
   DATABASE_URL: z.string().min(1, 'is required'),
   DB_POOL_MAX: z.coerce.number().int().min(1).max(100).default(10),
+  DB_SSL: bool.default(false),
+  DB_SSL_REJECT_UNAUTHORIZED: bool.default(true),
 
   JWT_ACCESS_SECRET: secret,
   JWT_REFRESH_SECRET: secret,
@@ -36,6 +38,11 @@ const schema = z.object({
 
   UPLOAD_DIR: z.string().default('uploads'),
   MAX_UPLOAD_MB: z.coerce.number().min(0.1).default(5),
+  STORAGE_DRIVER: z.enum(['local', 'supabase']).default('local'),
+  SUPABASE_URL: z.string().optional(),
+  SUPABASE_SECRET_KEY: z.string().optional(),
+  SUPABASE_RECEIPTS_BUCKET: z.string().default('receipts'),
+  SUPABASE_AVATARS_BUCKET: z.string().default('avatars'),
 
   // Email is only needed from Phase 3, so these stay optional for now.
   SMTP_HOST: z.string().optional(),
@@ -62,6 +69,13 @@ if (!parsed.success) {
 }
 
 const e = parsed.data;
+
+if (e.STORAGE_DRIVER === 'supabase' && (!e.SUPABASE_URL || !e.SUPABASE_SECRET_KEY)) {
+  process.stderr.write(
+    'Invalid environment configuration:\n  - STORAGE_DRIVER=supabase needs SUPABASE_URL and SUPABASE_SECRET_KEY\n',
+  );
+  process.exit(1);
+}
 
 // Production safety net: refuse to start with settings that are only fine on a laptop.
 if (e.NODE_ENV === 'production') {
@@ -94,7 +108,12 @@ module.exports = Object.freeze({
   isTest: e.NODE_ENV === 'test',
   port: e.PORT,
   apiPrefix: e.API_PREFIX.replace(/\/$/, ''),
-  db: { url: e.DATABASE_URL, poolMax: e.DB_POOL_MAX },
+  db: {
+    url: e.DATABASE_URL,
+    poolMax: e.DB_POOL_MAX,
+    ssl: e.DB_SSL,
+    sslRejectUnauthorized: e.DB_SSL_REJECT_UNAUTHORIZED,
+  },
   jwt: {
     accessSecret: e.JWT_ACCESS_SECRET,
     refreshSecret: e.JWT_REFRESH_SECRET,
@@ -112,6 +131,13 @@ module.exports = Object.freeze({
     authMax: e.AUTH_RATE_LIMIT_MAX,
   },
   upload: { dir: e.UPLOAD_DIR, maxMb: e.MAX_UPLOAD_MB },
+  storage: {
+    driver: e.STORAGE_DRIVER,
+    supabaseUrl: e.SUPABASE_URL,
+    supabaseSecretKey: e.SUPABASE_SECRET_KEY,
+    receiptsBucket: e.SUPABASE_RECEIPTS_BUCKET,
+    avatarsBucket: e.SUPABASE_AVATARS_BUCKET,
+  },
   smtp: {
     host: e.SMTP_HOST,
     port: e.SMTP_PORT,

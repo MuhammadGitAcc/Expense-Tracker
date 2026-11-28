@@ -13,7 +13,8 @@ const apiLimiter = rateLimit({
   standardHeaders: 'draft-8',
   legacyHeaders: false,
   handler,
-  skip: (req) => req.path.endsWith('/health'), // uptime monitors must never be blocked
+  // Uptime monitors must never be blocked.
+  skip: (req) => req.path.endsWith('/health') || req.path.endsWith('/health/live'),
 });
 
 /** Stricter limit for login/register/password endpoints (used from Phase 3). */

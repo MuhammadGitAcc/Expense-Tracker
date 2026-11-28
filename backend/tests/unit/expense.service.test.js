@@ -279,13 +279,14 @@ describe('receipts', () => {
     });
   });
 
-  it('resolves the path of the own receipt and answers 404 when it is missing', async () => {
+  it('reads the own receipt and answers 404 when it is missing', async () => {
+    const receipt = { buffer: Buffer.from('x'), contentType: 'image/png' };
     expenseRepository.getReceiptFile.mockResolvedValue('a.png');
-    uploadService.resolveReceiptFile.mockResolvedValueOnce('/data/receipts/a.png');
-    expect(await expenseService.getReceiptPath(USER_ID, 'exp-1')).toBe('/data/receipts/a.png');
+    uploadService.readReceipt.mockResolvedValueOnce(receipt);
+    expect(await expenseService.getReceipt(USER_ID, 'exp-1')).toBe(receipt);
 
-    uploadService.resolveReceiptFile.mockResolvedValueOnce(null);
-    await expect(expenseService.getReceiptPath(USER_ID, 'exp-1')).rejects.toMatchObject({
+    uploadService.readReceipt.mockResolvedValueOnce(null);
+    await expect(expenseService.getReceipt(USER_ID, 'exp-1')).rejects.toMatchObject({
       statusCode: 404,
     });
   });
