@@ -70,7 +70,7 @@ export function ReportBody({ query, seriesKey, granularity }) {
         <SpendingChart query={chartQuery} />
       </Suspense>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <CategoryBreakdown
           title={t('reports.expensesByCategory')}
           items={report.expenseByCategory}
