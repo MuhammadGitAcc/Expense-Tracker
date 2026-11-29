@@ -58,6 +58,7 @@ export const STORAGE_KEYS = {
   theme: 'et.theme',
   language: 'et.language',
   hasSession: 'et.session',
+  dashboardCurrency: 'et.dashboardCurrency',
 };
 
 export const TOAST = { maxVisible: 5, durationMs: 4000, errorDurationMs: 6000 };

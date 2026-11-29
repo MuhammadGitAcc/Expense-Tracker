@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -17,8 +17,9 @@ import { SummaryCards, SummaryCardsSkeleton } from '@/features/dashboard/Summary
 import { useDashboardSummary, useDashboardTrends } from '@/features/dashboard/useDashboard';
 import { useCategoryReport } from '@/features/reports/useReports';
 import { useAuth } from '@/hooks/useAuth';
+import { useLocalStorage } from '@/hooks/useLocalStorage';
 import { PATHS } from '@/routes/paths';
-import { PERIODS } from '@/utils/constants';
+import { PERIODS, STORAGE_KEYS } from '@/utils/constants';
 import { formatDate, isValidISODate, parseISODate, todayISO } from '@/utils/formatDate';
 
 // Recharts is big: the charts load from their own files, after the cards are on screen.
@@ -64,8 +65,8 @@ export default function DashboardPage() {
   // The custom range starts as "the first of this month until today".
   const [from, setFrom] = useState(() => `${todayISO().slice(0, 8)}01`);
   const [to, setTo] = useState(todayISO);
-  // '' = the profile currency (the API decides).
-  const [currency, setCurrency] = useState('');
+  // '' = the profile currency (the API decides). The choice is kept on this device.
+  const [currency, setCurrency] = useLocalStorage(STORAGE_KEYS.dashboardCurrency, '');
 
   const isCustom = period === 'custom';
   const problem = isCustom ? rangeProblem(from, to) : null;
@@ -82,6 +83,13 @@ export default function DashboardPage() {
 
   const query = useDashboardSummary(params, { enabled: !problem });
   const summary = query.data;
+  // A saved currency that has no account any more is dropped: the profile currency is used.
+  const availableCurrencies = summary?.meta?.availableCurrencies;
+  useEffect(() => {
+    if (currency && availableCurrencies && !availableCurrencies.includes(currency)) {
+      setCurrency('');
+    }
+  }, [currency, availableCurrencies, setCurrency]);
   const trendsQuery = useDashboardTrends(params, { enabled: !problem });
   // The pie uses the exact dates and the currency the summary has just resolved.
   const categoryQuery = useCategoryReport(
@@ -118,7 +126,7 @@ export default function DashboardPage() {
     return (
       <div className="space-y-6">
         <SummaryCards summary={summary} />
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <Suspense fallback={<ChartSkeleton />}>
               <SpendingChart query={trendsQuery} />
@@ -128,7 +136,7 @@ export default function DashboardPage() {
             <CategoryPieChart query={categoryQuery} />
           </Suspense>
         </div>
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <RecentTransactions
             transactions={summary.recentTransactions}
             currency={summary.currency}
