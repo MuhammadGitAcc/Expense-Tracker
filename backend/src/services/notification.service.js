@@ -38,8 +38,8 @@ async function markAllRead(userId) {
  * Create a notification for a user. Used by the jobs (5.2 recurring, 5.3 budget alerts,
  * 5.4 weekly summary), not by an endpoint.
  */
-async function notify(userId, { type, title, message }, client) {
-  return notificationRepository.create({ userId, type, title, message }, client);
+async function notify(userId, { type, title, message, params }, client) {
+  return notificationRepository.create({ userId, type, title, message, params }, client);
 }
 
 module.exports = { list, getUnreadCount, markRead, markAllRead, notify };

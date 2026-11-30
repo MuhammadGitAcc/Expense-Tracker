@@ -19,11 +19,23 @@ function buildCreatedNotification(template, dates) {
   const money = `${template.amount} ${template.currency}`;
   const direction = isExpense ? 'taken from' : 'added to';
   const label = template.categoryName;
+  const params = {
+    code: 'recurring_created',
+    kind: template.type,
+    label,
+    amount: template.amount,
+    currency: template.currency,
+    accountName: template.accountName,
+    count: dates.length,
+    firstDate: dates[0],
+    lastDate: dates[dates.length - 1],
+  };
 
   if (dates.length === 1) {
     return {
       title: `Recurring ${template.type} added`,
       message: `"${label}": ${money} was ${direction} ${template.accountName} on ${dates[0]}.`,
+      params,
     };
   }
   return {
@@ -31,6 +43,7 @@ function buildCreatedNotification(template, dates) {
     message:
       `"${label}": ${dates.length} payments of ${money} (${dates[0]} to ${dates[dates.length - 1]}) ` +
       `were ${direction} ${template.accountName}.`,
+    params,
   };
 }
 
@@ -63,6 +76,11 @@ async function processTemplate(id, asOf) {
           message:
             `"${template.categoryName}" was paused because the account "${template.accountName}" ` +
             'is archived. Choose another account and resume it.',
+          params: {
+            code: 'recurring_paused',
+            label: template.categoryName,
+            accountName: template.accountName,
+          },
         },
         client,
       );

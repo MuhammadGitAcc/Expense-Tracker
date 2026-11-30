@@ -557,6 +557,42 @@
     },
     "typeLabel": "Type",
     "allTypes": "All types",
+    "texts": {
+      "weeklySummary": {
+        "title": "Your week: {{range}}",
+        "message": "Income {{income}}, expenses {{expense}}, net {{net}}.",
+        "topCategory": "Biggest category: {{name}} ({{total}}).",
+        "up": "Spending is up {{percent}} on the week before.",
+        "down": "Spending is down {{percent}} on the week before.",
+        "same": "Spending is the same as the week before."
+      },
+      "budgetWarning": {
+        "title": "Budget alert: {{name}}",
+        "title_overall": "Budget alert: Overall",
+        "message": "You have used {{percent}} of your {{name}} budget for {{month}} ({{spent}} of {{amount}}).",
+        "message_overall": "You have used {{percent}} of your overall budget for {{month}} ({{spent}} of {{amount}})."
+      },
+      "budgetExceeded": {
+        "title": "Budget exceeded: {{name}}",
+        "title_overall": "Budget exceeded: Overall",
+        "message": "You went over your {{name}} budget for {{month}}: {{spent}} spent of {{amount}}.",
+        "message_overall": "You went over your overall budget for {{month}}: {{spent}} spent of {{amount}}."
+      },
+      "recurringCreated": {
+        "titleExpense": "Recurring expense added",
+        "titleIncome": "Recurring income added",
+        "titleExpenseMany": "Recurring expenses added",
+        "titleIncomeMany": "Recurring incomes added",
+        "singleExpense": "\"{{label}}\": {{amount}} was taken from {{account}} on {{date}}.",
+        "singleIncome": "\"{{label}}\": {{amount}} was added to {{account}} on {{date}}.",
+        "manyExpense_other": "\"{{label}}\": {{count}} payments of {{amount}} ({{first}} to {{last}}) were taken from {{account}}.",
+        "manyIncome_other": "\"{{label}}\": {{count}} payments of {{amount}} ({{first}} to {{last}}) were added to {{account}}."
+      },
+      "recurringPaused": {
+        "title": "Recurring transaction paused",
+        "message": "\"{{label}}\" was paused because the account \"{{account}}\" is archived. Choose another account and resume it."
+      }
+    },
     "types": {
       "budget_warning": "Budget alert",
       "budget_exceeded": "Budget exceeded",

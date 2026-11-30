@@ -101,6 +101,16 @@ describe('generateDue: expenses', () => {
       isRead: false,
     });
     expect(notification.message).toContain('50.00 USD was taken from Wallet on 2026-11-10');
+    expect(notification.params).toMatchObject({
+      code: 'recurring_created',
+      kind: 'expense',
+      amount: '50.00',
+      currency: 'USD',
+      accountName: 'Wallet',
+      count: 1,
+      firstDate: '2026-11-10',
+      lastDate: '2026-11-10',
+    });
     const { rows } = await db.query('SELECT recurring_id FROM expenses');
     expect(rows[0].recurring_id).toBe(id);
   });
@@ -242,6 +252,7 @@ describe('generateDue: special cases', () => {
     const [notification] = await notificationsOf(ctx.token);
     expect(notification).toMatchObject({ type: 'system', title: 'Recurring transaction paused' });
     expect(notification.message).toContain('"Wallet" is archived');
+    expect(notification.params).toMatchObject({ code: 'recurring_paused', accountName: 'Wallet' });
   });
 
   it("handles every user's templates and keeps their data apart", async () => {

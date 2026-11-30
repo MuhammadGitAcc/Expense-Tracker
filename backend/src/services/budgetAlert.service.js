@@ -30,17 +30,27 @@ const rank = (level) => (level === 'exceeded' ? 2 : level === 'warning' ? 1 : 0)
 function buildNotification(budget, level) {
   const name = budget.category ? budget.category.name : 'Overall';
   const monthLabel = `${MONTH_NAMES[budget.month - 1]} ${budget.year}`;
+  // The raw values let the app write the sentence in the user's language (name null = overall).
+  const params = {
+    name: budget.category ? budget.category.name : null,
+    month: budget.month,
+    year: budget.year,
+    spent: budget.spent,
+    amount: budget.amount,
+  };
   if (level === 'exceeded') {
     return {
       type: 'budget_exceeded',
       title: `Budget exceeded: ${name}`,
       message: `You went over your ${name} budget for ${monthLabel}: ${budget.spent} spent of ${budget.amount}.`,
+      params: { code: 'budget_exceeded', ...params },
     };
   }
   return {
     type: 'budget_warning',
     title: `Budget alert: ${name}`,
     message: `You have used ${budget.percentUsed}% of your ${name} budget for ${monthLabel} (${budget.spent} of ${budget.amount}).`,
+    params: { code: 'budget_warning', ...params, percentUsed: budget.percentUsed },
   };
 }
 

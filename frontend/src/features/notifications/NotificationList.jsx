@@ -5,6 +5,8 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { notificationText } from '@/features/notifications/notificationText';
+import { useAuth } from '@/hooks/useAuth';
 import { cn } from '@/utils/cn';
 import { formatDateTime, formatRelativeTime } from '@/utils/formatDate';
 
@@ -19,6 +21,8 @@ const TYPE_STYLES = {
 
 function NotificationItem({ notification, onMarkRead, busy }) {
   const { t, i18n } = useTranslation();
+  const { user } = useAuth();
+  const { title, message } = notificationText(t, i18n.language, notification, user?.currency);
   const style = TYPE_STYLES[notification.type] ?? TYPE_STYLES.system;
   const Icon = style.icon;
   const textRef = useRef(null);
@@ -58,11 +62,11 @@ function NotificationItem({ notification, onMarkRead, busy }) {
               notification.isRead ? 'font-medium' : 'font-semibold',
             )}
           >
-            {notification.title}
+            {title}
           </h3>
           {!notification.isRead ? <Badge variant="primary">{t('notifications.new')}</Badge> : null}
         </div>
-        <p className="mt-0.5 break-words text-sm text-content-muted">{notification.message}</p>
+        <p className="mt-0.5 break-words text-sm text-content-muted">{message}</p>
         <p className="mt-1 text-xs text-content-muted">
           <span>{t(`notifications.types.${notification.type}`, { defaultValue: '' })}</span>
           {TYPE_STYLES[notification.type] ? <span aria-hidden="true"> · </span> : null}
@@ -80,7 +84,7 @@ function NotificationItem({ notification, onMarkRead, busy }) {
           variant="ghost"
           size="icon"
           loading={busy}
-          aria-label={t('notifications.markReadLabel', { title: notification.title })}
+          aria-label={t('notifications.markReadLabel', { title })}
           title={t('notifications.markRead')}
           onClick={() => onMarkRead(notification.id)}
         >

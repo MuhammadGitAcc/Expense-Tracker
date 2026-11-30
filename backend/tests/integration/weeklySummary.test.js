@@ -118,6 +118,17 @@ describe('sendAll', () => {
       'Income 1000.00 USD, expenses 150.00 USD, net 850.00 USD. ' +
         'Biggest category: Food (100.00). Spending is up 87.5% on the week before.',
     );
+    expect(notification.params).toEqual({
+      code: 'weekly_summary',
+      from: '2026-11-02',
+      to: '2026-11-08',
+      currency: 'USD',
+      income: '1000.00',
+      expense: '150.00',
+      net: '850.00',
+      topCategory: { name: 'Food', total: '100.00' },
+      change: 87.5,
+    });
     expect(emailSpy).toHaveBeenCalledTimes(1);
     expect(emailSpy.mock.calls[0][0]).toMatchObject({
       user: expect.objectContaining({ email: 'test@example.com' }),
