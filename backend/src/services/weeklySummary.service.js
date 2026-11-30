@@ -51,9 +51,13 @@ async function buildSummary(user, week) {
   ]);
   if (current.incomeCount + current.expenseCount === 0) return null;
 
+  const change = percentChange(current.expense, previous.expense);
+
   return {
     currency,
     label: weekLabel(week),
+    from: week.from,
+    to: week.to,
     income: current.income,
     expense: current.expense,
     net: current.savings,
@@ -62,7 +66,8 @@ async function buildSummary(user, week) {
       total: row.total,
       percent: row.percent,
     })),
-    changeText: describeChange(percentChange(current.expense, previous.expense)),
+    change,
+    changeText: describeChange(change),
   };
 }
 
@@ -74,7 +79,22 @@ function buildNotification(summary) {
   const [top] = summary.topCategories;
   if (top) message += ` Biggest category: ${top.name} (${top.total}).`;
   if (summary.changeText) message += ` ${summary.changeText}`;
-  return { type: 'weekly_summary', title: `Your week: ${summary.label}`, message };
+  return {
+    type: 'weekly_summary',
+    title: `Your week: ${summary.label}`,
+    message,
+    params: {
+      code: 'weekly_summary',
+      from: summary.from,
+      to: summary.to,
+      currency,
+      income: summary.income,
+      expense: summary.expense,
+      net: summary.net,
+      topCategory: top ? { name: top.name, total: top.total } : null,
+      change: summary.change,
+    },
+  };
 }
 
 /**

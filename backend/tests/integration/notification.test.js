@@ -73,10 +73,26 @@ describe('GET /notifications', () => {
       type: 'system',
       title: 'Title 3',
       message: 'Message 3',
+      params: null,
       isRead: false,
       createdAt: expect.any(String),
     });
     expect(res.body.meta).toMatchObject({ total: 3, unreadCount: 3 });
+  });
+
+  it('stores and returns the raw values of a notification', async () => {
+    const { accessToken, user } = await registerUser();
+    const params = { code: 'budget_warning', name: 'Food', percentUsed: 80 };
+    await notificationService.notify(user.id, {
+      type: 'budget_warning',
+      title: 'Budget alert: Food',
+      message: 'You have used 80% of your Food budget.',
+      params,
+    });
+
+    const res = await listNotifications(accessToken);
+
+    expect(res.body.data.notifications[0].params).toEqual(params);
   });
 
   it('paginates', async () => {

@@ -95,6 +95,12 @@ describe('alerts after an expense', () => {
     expect(warning).toMatchObject({ type: 'budget_warning', isRead: false });
     expect(warning.message).toContain('80% of your Food budget');
     expect(warning.message).toContain('(80.00 of 100.00)');
+    expect(warning.params).toMatchObject({
+      code: 'budget_warning',
+      name: 'Food',
+      spent: '80.00',
+      amount: '100.00',
+    });
 
     await spend(ctx, '20.00'); // 105.00 > 100.00
     await spend(ctx, '10.00'); // already exceeded: no more alerts
@@ -102,6 +108,12 @@ describe('alerts after an expense', () => {
     const [, exceeded] = await notificationsOf(ctx.token);
     expect(exceeded).toMatchObject({ type: 'budget_exceeded' });
     expect(exceeded.message).toContain('105.00 spent of 100.00');
+    expect(exceeded.params).toMatchObject({
+      code: 'budget_exceeded',
+      name: 'Food',
+      spent: '105.00',
+      amount: '100.00',
+    });
   });
 
   it('jumping straight over the limit sends only the exceeded alert', async () => {
@@ -144,6 +156,7 @@ describe('alerts after an expense', () => {
 
     const [alert] = await notificationsOf(ctx.token);
     expect(alert).toMatchObject({ type: 'budget_exceeded', title: 'Budget exceeded: Overall' });
+    expect(alert.params).toMatchObject({ code: 'budget_exceeded', name: null });
   });
 
   it('ignores expenses of another month and does not alert other users', async () => {

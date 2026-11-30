@@ -9,7 +9,7 @@ const db = require('../config/db');
  * weekly summary).
  */
 
-const COLUMNS = 'id, type, title, message, is_read, created_at';
+const COLUMNS = 'id, type, title, message, params, is_read, created_at';
 
 const mapNotification = (row) =>
   row && {
@@ -17,6 +17,7 @@ const mapNotification = (row) =>
     type: row.type,
     title: row.title,
     message: row.message,
+    params: row.params ?? null,
     isRead: row.is_read,
     createdAt: row.created_at,
   };
@@ -91,12 +92,12 @@ async function markAllRead(userId, client = db) {
 }
 
 /** Insert a notification (used by the jobs). Resolves the new notification. */
-async function create({ userId, type, title, message }, client = db) {
+async function create({ userId, type, title, message, params = null }, client = db) {
   const { rows } = await client.query(
-    `INSERT INTO notifications (user_id, type, title, message)
-     VALUES ($1, $2, $3, $4)
+    `INSERT INTO notifications (user_id, type, title, message, params)
+     VALUES ($1, $2, $3, $4, $5)
      RETURNING ${COLUMNS}`,
-    [userId, type, title, message],
+    [userId, type, title, message, params],
   );
   return mapNotification(rows[0]);
 }

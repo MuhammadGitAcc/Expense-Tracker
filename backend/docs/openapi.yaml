@@ -2288,6 +2288,11 @@ components:
         type: { $ref: '#/components/schemas/NotificationType' }
         title: { type: string }
         message: { type: string }
+        params:
+          type: object
+          nullable: true
+          additionalProperties: true
+          description: The raw values behind the notification, so a client can write the sentence in its own language. null for older notifications.
         isRead: { type: boolean }
         createdAt: { type: string, format: date-time }
 
