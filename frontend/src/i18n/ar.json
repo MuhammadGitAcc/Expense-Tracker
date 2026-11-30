@@ -557,6 +557,48 @@
     },
     "typeLabel": "النوع",
     "allTypes": "كل الأنواع",
+    "texts": {
+      "weeklySummary": {
+        "title": "أسبوعك: {{range}}",
+        "message": "الدخل {{income}}، المصروفات {{expense}}، الصافي {{net}}.",
+        "topCategory": "أكبر فئة: {{name}} ({{total}}).",
+        "up": "ارتفع الإنفاق بنسبة {{percent}} عن الأسبوع السابق.",
+        "down": "انخفض الإنفاق بنسبة {{percent}} عن الأسبوع السابق.",
+        "same": "الإنفاق مماثل للأسبوع السابق."
+      },
+      "budgetWarning": {
+        "title": "تنبيه ميزانية: {{name}}",
+        "title_overall": "تنبيه ميزانية: الإجمالية",
+        "message": "لقد استخدمت {{percent}} من ميزانية {{name}} لشهر {{month}} ({{spent}} من {{amount}}).",
+        "message_overall": "لقد استخدمت {{percent}} من ميزانيتك الإجمالية لشهر {{month}} ({{spent}} من {{amount}})."
+      },
+      "budgetExceeded": {
+        "title": "تجاوز الميزانية: {{name}}",
+        "title_overall": "تجاوز الميزانية: الإجمالية",
+        "message": "لقد تجاوزت ميزانية {{name}} لشهر {{month}}: أنفقت {{spent}} من {{amount}}.",
+        "message_overall": "لقد تجاوزت ميزانيتك الإجمالية لشهر {{month}}: أنفقت {{spent}} من {{amount}}."
+      },
+      "recurringCreated": {
+        "titleExpense": "تمت إضافة مصروف متكرر",
+        "titleIncome": "تمت إضافة دخل متكرر",
+        "titleExpenseMany": "تمت إضافة مصروفات متكررة",
+        "titleIncomeMany": "تمت إضافة مداخيل متكررة",
+        "singleExpense": "«{{label}}»: تم خصم {{amount}} من {{account}} بتاريخ {{date}}.",
+        "singleIncome": "«{{label}}»: تمت إضافة {{amount}} إلى {{account}} بتاريخ {{date}}.",
+        "manyExpense_two": "«{{label}}»: دفعتان بقيمة {{amount}} ({{first}} إلى {{last}}) تم خصمهما من {{account}}.",
+        "manyExpense_few": "«{{label}}»: {{count}} دفعات بقيمة {{amount}} ({{first}} إلى {{last}}) تم خصمها من {{account}}.",
+        "manyExpense_many": "«{{label}}»: {{count}} دفعة بقيمة {{amount}} ({{first}} إلى {{last}}) تم خصمها من {{account}}.",
+        "manyExpense_other": "«{{label}}»: {{count}} دفعة بقيمة {{amount}} ({{first}} إلى {{last}}) تم خصمها من {{account}}.",
+        "manyIncome_two": "«{{label}}»: دفعتان بقيمة {{amount}} ({{first}} إلى {{last}}) تمت إضافتهما إلى {{account}}.",
+        "manyIncome_few": "«{{label}}»: {{count}} دفعات بقيمة {{amount}} ({{first}} إلى {{last}}) تمت إضافتها إلى {{account}}.",
+        "manyIncome_many": "«{{label}}»: {{count}} دفعة بقيمة {{amount}} ({{first}} إلى {{last}}) تمت إضافتها إلى {{account}}.",
+        "manyIncome_other": "«{{label}}»: {{count}} دفعة بقيمة {{amount}} ({{first}} إلى {{last}}) تمت إضافتها إلى {{account}}."
+      },
+      "recurringPaused": {
+        "title": "تم إيقاف المعاملة المتكررة",
+        "message": "تم إيقاف «{{label}}» لأن الحساب «{{account}}» مؤرشف. اختر حسابًا آخر وأعد تشغيلها."
+      }
+    },
     "types": {
       "budget_warning": "تنبيه ميزانية",
       "budget_exceeded": "تجاوز الميزانية",
