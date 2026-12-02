@@ -24,6 +24,7 @@ process.env.LOG_LEVEL = 'error';
 process.env.RATE_LIMIT_MAX = '100000';
 process.env.AUTH_RATE_LIMIT_MAX = '100000';
 process.env.MAX_UPLOAD_MB = '1';
+process.env.PROXY_SECRET = 'test-proxy-secret-0123456789';
 process.env.UPLOAD_DIR = path.join(os.tmpdir(), 'expense-tracker-test-uploads');
 // An empty SMTP host guarantees tests never send a real email.
 process.env.SMTP_HOST = '';

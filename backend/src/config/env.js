@@ -43,6 +43,11 @@ const schema = z.object({
   SUPABASE_SECRET_KEY: z.string().optional(),
   SUPABASE_RECEIPTS_BUCKET: z.string().default('receipts'),
   SUPABASE_AVATARS_BUCKET: z.string().default('avatars'),
+  // Shared with the Cloudflare proxy file: it proves that X-Client-IP really comes from it.
+  PROXY_SECRET: z
+    .string()
+    .optional()
+    .refine((value) => !value || value.length >= 16, 'must be at least 16 characters'),
 
   // Email is only needed from Phase 3, so these stay optional for now.
   SMTP_HOST: z.string().optional(),
@@ -138,6 +143,7 @@ module.exports = Object.freeze({
     receiptsBucket: e.SUPABASE_RECEIPTS_BUCKET,
     avatarsBucket: e.SUPABASE_AVATARS_BUCKET,
   },
+  proxySecret: e.PROXY_SECRET,
   smtp: {
     host: e.SMTP_HOST,
     port: e.SMTP_PORT,
