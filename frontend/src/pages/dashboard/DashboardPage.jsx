@@ -3,6 +3,7 @@ import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '@/components/common/PageHeader';
+import { RenderWhenVisible } from '@/components/common/RenderWhenVisible';
 import { Button, buttonStyles } from '@/components/ui/Button';
 import { DatePicker } from '@/components/ui/DatePicker';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -128,13 +129,17 @@ export default function DashboardPage() {
         <SummaryCards summary={summary} />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <Suspense fallback={<ChartSkeleton />}>
-              <SpendingChart query={trendsQuery} />
-            </Suspense>
+            <RenderWhenVisible fallback={<ChartSkeleton />}>
+              <Suspense fallback={<ChartSkeleton />}>
+                <SpendingChart query={trendsQuery} />
+              </Suspense>
+            </RenderWhenVisible>
           </div>
-          <Suspense fallback={<ChartSkeleton />}>
-            <CategoryPieChart query={categoryQuery} />
-          </Suspense>
+          <RenderWhenVisible fallback={<ChartSkeleton />}>
+            <Suspense fallback={<ChartSkeleton />}>
+              <CategoryPieChart query={categoryQuery} />
+            </Suspense>
+          </RenderWhenVisible>
         </div>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <RecentTransactions
