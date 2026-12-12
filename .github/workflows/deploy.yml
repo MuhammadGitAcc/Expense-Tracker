@@ -8,8 +8,8 @@ permissions:
 
 jobs:
   placeholder:
-    name: Deploy (not configured yet)
+    name: Deploy (handled by the hosting providers)
     runs-on: ubuntu-latest
     steps:
-      - name: Nothing to deploy yet
-        run: echo "The real deployment steps are added in Phase 12.4."
+      - name: Explain how deployment works
+        run: echo "Render and Cloudflare Pages deploy every push to main by themselves. See docs/DEPLOYMENT.md."
