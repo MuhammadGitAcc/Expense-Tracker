@@ -116,8 +116,8 @@ It must equal the `pk=` returned by `curl -4 -s -D - -o /dev/null https://<site>
 
 **Database (Neon).** The free plan keeps a 6-hour history window (capped at 1 GB of changes) and one manual snapshot.
 
-- Instant restore: Neon Console, **Backup & Restore**, pick a time inside the window and restore. It rewinds the `production` branch in place and keeps a backup branch. Check the moment first with Time Travel (read-only queries).
-- Before a risky change (a destructive migration, a big import), take the manual snapshot.
+- Instant restore: Neon Console, **Backup & Restore**, pick a time inside the window and restore. It rewinds the `production` branch in place and keeps a backup branch. Check the moment first with **Preview data**, which shows the data as it was without changing anything.
+- Before a risky change (a destructive migration, a big import), click **Create** under "Create snapshot" (one slot; scheduled snapshots need a paid plan).
 - For a copy that survives longer than 6 hours, dump the database now and then and keep the file private, because it contains user data. Use the direct connection string and a `pg_dump` at least as new as the server:
 
 ```bash

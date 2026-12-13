@@ -37,9 +37,25 @@ function setRobots(indexable) {
   tag.setAttribute('content', indexable ? 'index, follow' : 'noindex, nofollow');
 }
 
+// The canonical link tells search engines the clean address of a public page. Every page is the
+// same index.html, so it is set per page here, and only for the pages that may be listed.
+function setCanonical(href) {
+  let link = document.querySelector('link[rel="canonical"]');
+  if (!href) {
+    if (link) link.remove();
+    return;
+  }
+  if (!link) {
+    link = document.createElement('link');
+    link.setAttribute('rel', 'canonical');
+    document.head.appendChild(link);
+  }
+  link.setAttribute('href', href);
+}
+
 /**
- * Sets the tab title ("Dashboard · Expense Tracker") and the robots meta tag on every page change
- * and on every language change. Render it once, inside the router (App.jsx).
+ * Sets the tab title ("Dashboard · Expense Tracker"), the robots meta tag and the canonical link
+ * on every page change and on every language change. Render it once, inside the router (App.jsx).
  */
 export function RouteMeta() {
   const { t } = useTranslation();
@@ -49,6 +65,7 @@ export function RouteMeta() {
   const name = route ? route.titleKey && t(route.titleKey) : t('errors.notFoundTitle');
   const title = name ? `${name} · ${APP_NAME}` : APP_NAME;
   const indexable = Boolean(route?.indexable);
+  const canonical = indexable ? `${window.location.origin}${pathname}` : null;
 
   useEffect(() => {
     document.title = title;
@@ -57,6 +74,10 @@ export function RouteMeta() {
   useEffect(() => {
     setRobots(indexable);
   }, [indexable]);
+
+  useEffect(() => {
+    setCanonical(canonical);
+  }, [canonical]);
 
   return null;
 }
