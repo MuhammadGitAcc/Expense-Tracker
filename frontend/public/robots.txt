@@ -15,3 +15,5 @@ Disallow: /reset-password
 Disallow: /error
 Disallow: /api/
 Disallow: /uploads/
+
+Sitemap: https://pro-expense-tracker.pages.dev/sitemap.xml
